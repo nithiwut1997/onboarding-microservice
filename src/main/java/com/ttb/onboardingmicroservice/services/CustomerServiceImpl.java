@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundException;
+import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 
@@ -30,5 +31,21 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     return result.get();
+  }
+
+  @Override
+  public void registerCustomer(CustomerRequest request) {
+    Customer customer = new Customer(
+      request.getIdNumber(),
+      request.getFirstNameEn(),
+      request.getLastNameEn(),
+      request.getFirstNameTh(),
+      request.getLastNameTh(),
+      request.getBirthDate(),
+      request.getMobileNo(),
+      request.getEmail(),
+      request.getImage()
+    );
+    customerRepository.save(customer);
   }
 }

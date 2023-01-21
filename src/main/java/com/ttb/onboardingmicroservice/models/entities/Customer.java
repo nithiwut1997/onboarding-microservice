@@ -26,8 +26,8 @@ public class Customer {
   @Column(name = "last_name_th")
   private String lastNameTh;
 
-  @Column(name = "date_of_birth")
-  private Date dateOfBirth;
+  @Column(name = "birth_date")
+  private Date birthDate;
 
   @Column(name = "mobile_no")
   private String mobileNo;
@@ -39,15 +39,15 @@ public class Customer {
   private String image;
 
   public Customer() {
-  }
+  }  
 
-  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date dateOfBirth, String mobileNo, String email, String image) {
+  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String image) {
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
     this.firstNameTh = firstNameTh;
     this.lastNameTh = lastNameTh;
-    this.dateOfBirth = dateOfBirth;
+    this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
     this.image = image;
@@ -93,12 +93,12 @@ public class Customer {
     this.lastNameTh = lastNameTh;
   }
 
-  public Date getDateOfBirth() {
-    return this.dateOfBirth;
+  public Date getBirthDate() {
+    return this.birthDate;
   }
 
-  public void setDateOfBirth(Date dateOfBirth) {
-    this.dateOfBirth = dateOfBirth;
+  public void setDateOfBirth(Date birthDate) {
+    this.birthDate = birthDate;
   }
 
   public String getMobileNo() {
