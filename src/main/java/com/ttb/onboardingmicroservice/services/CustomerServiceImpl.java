@@ -1,11 +1,13 @@
 package com.ttb.onboardingmicroservice.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundException;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 
@@ -17,5 +19,16 @@ public class CustomerServiceImpl implements CustomerService {
   @Override
   public List<Customer> findAll() {
     return customerRepository.findAll();
+  }
+
+  @Override
+  public Customer findById(String idNumber) {
+    Optional<Customer> result = customerRepository.findById(idNumber);
+
+    if (!result.isPresent()) {
+      throw new CustomerNotFoundException();
+    }
+
+    return result.get();
   }
 }

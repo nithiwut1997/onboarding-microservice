@@ -6,4 +6,6 @@ import com.ttb.onboardingmicroservice.models.entities.Customer;
 
 public interface CustomerService {
   List<Customer> findAll();
+
+  Customer findById(String idNumber);
 }
