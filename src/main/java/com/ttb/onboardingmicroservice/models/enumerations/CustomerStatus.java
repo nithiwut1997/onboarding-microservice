@@ -1,4 +1,4 @@
-package com.ttb.onboardingmicroservice.models.enumeration;
+package com.ttb.onboardingmicroservice.models.enumerations;
 
 public enum CustomerStatus {
   AUTHORIZED,
