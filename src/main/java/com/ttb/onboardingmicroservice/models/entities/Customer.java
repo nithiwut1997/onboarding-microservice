@@ -1,17 +1,26 @@
 package com.ttb.onboardingmicroservice.models.entities;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 
 @Entity
 @Table(name = "customer_profile")
 public class Customer {
   @Id
-  @Column(name = "id_number", length = 13)
+  @Column(name = "customer_id")
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private int customerId;
+
+  @Column(name = "id_number", length = 13, unique = true)
   private String idNumber;
 
   @Column(name = "first_name_en")
@@ -35,13 +44,30 @@ public class Customer {
   @Column(name = "email")
   private String email;
 
-  @Column(name = "image")
-  private String image;
+  @Column(name = "image_url")
+  private String imageUrl;
+
+  @Column(name = "register_date", nullable = false, updatable = false)
+  private LocalDateTime registerDate;
+
+  @Column(name = "update_date", nullable = false)
+  private LocalDateTime updateDate;
+
+  @PrePersist
+  private void onCreate() {
+    registerDate = LocalDateTime.now();
+    updateDate = registerDate;
+  }
+
+  @PreUpdate
+  private void onUpdate() {
+    updateDate = LocalDateTime.now();
+  }
 
   public Customer() {
   }  
 
-  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String image) {
+  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
@@ -50,7 +76,7 @@ public class Customer {
     this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
-    this.image = image;
+    this.imageUrl = imageUrl;
   }
 
   public String getIdNumber() {
@@ -117,11 +143,11 @@ public class Customer {
     this.email = email;
   }
 
-  public String getImage() {
-    return this.image;
+  public String getImageUrl() {
+    return this.imageUrl;
   }
 
-  public void setImage(String image) {
-    this.image = image;
+  public void setImageUrl(String imageUrl) {
+    this.imageUrl = imageUrl;
   }
 }
