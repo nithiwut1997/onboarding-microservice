@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
+import com.ttb.onboardingmicroservice.models.requests.CustomerVerifyRequest;
 
 public interface CustomerService {
   List<Customer> findAll();
@@ -11,4 +12,6 @@ public interface CustomerService {
   Customer findById(String idNumber);
 
   void registerCustomer(CustomerRequest request);
+
+  void verifyCustomer(CustomerVerifyRequest request);
 }

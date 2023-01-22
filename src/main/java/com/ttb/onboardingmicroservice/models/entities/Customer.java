@@ -7,23 +7,17 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 
-import com.ttb.onboardingmicroservice.models.enumeration.CustomerStatus;
+import com.ttb.onboardingmicroservice.models.enumerations.CustomerStatus;
 
 @Entity
 @Table(name = "customer_profile")
 public class Customer {
   @Id
-  @Column(name = "customer_id")
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int customerId;
-
   @Column(name = "id_number", length = 13, unique = true)
   private String idNumber;
 
@@ -75,7 +69,7 @@ public class Customer {
   public Customer() {
   }  
 
-  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
+  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email) {
     this.idNumber = idNumber;
     this.status = CustomerStatus.UNAUTHORIZED;
     this.firstNameEn = firstNameEn;
@@ -85,7 +79,6 @@ public class Customer {
     this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
-    this.imageUrl = imageUrl;
   }
 
   public String getIdNumber() {
@@ -94,6 +87,14 @@ public class Customer {
 
   public void setIdNumber(String idNumber) {
     this.idNumber = idNumber;
+  }
+
+  public CustomerStatus getStatus() {
+    return this.status;
+  }
+
+  public void setStatus(CustomerStatus status) {
+    this.status = status;
   }
 
   public String getFirstNameEn() {
@@ -132,7 +133,7 @@ public class Customer {
     return this.birthDate;
   }
 
-  public void setDateOfBirth(Date birthDate) {
+  public void setBirthDate(Date birthDate) {
     this.birthDate = birthDate;
   }
 
@@ -158,5 +159,21 @@ public class Customer {
 
   public void setImageUrl(String imageUrl) {
     this.imageUrl = imageUrl;
+  }
+
+  public LocalDateTime getRegisterDate() {
+    return this.registerDate;
+  }
+
+  public void setRegisterDate(LocalDateTime registerDate) {
+    this.registerDate = registerDate;
+  }
+
+  public LocalDateTime getUpdateDate() {
+    return this.updateDate;
+  }
+
+  public void setUpdateDate(LocalDateTime updateDate) {
+    this.updateDate = updateDate;
   }
 }

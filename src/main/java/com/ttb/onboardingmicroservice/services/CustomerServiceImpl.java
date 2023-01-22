@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.enumerations.CustomerStatus;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerAlreadyExistException;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundException;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
@@ -45,22 +46,30 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     Customer customer = new Customer(
-      request.getIdNumber(),
+      idNumber,
       request.getFirstNameEn(),
       request.getLastNameEn(),
       request.getFirstNameTh(),
       request.getLastNameTh(),
       request.getBirthDate(),
       request.getMobileNo(),
-      request.getEmail(),
-      request.getImageUrl()
+      request.getEmail()
     );
     customerRepository.save(customer);
   }
 
   @Override
   public void verifyCustomer(CustomerVerifyRequest request) {
-    // TODO Auto-generated method stub
-    
+    String idNumber = request.getIdNumber();
+    Optional<Customer> result = customerRepository.findById(idNumber);
+
+    if (!result.isPresent()) {
+      throw new CustomerNotFoundException();
+    }
+
+    Customer customer = result.get();
+    customer.setImageUrl("base64_encrypted");
+    customer.setStatus(CustomerStatus.AUTHORIZED);
+    customerRepository.save(customer);
   }
 }
