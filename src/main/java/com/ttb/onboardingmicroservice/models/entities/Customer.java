@@ -5,12 +5,16 @@ import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
+
+import com.ttb.onboardingmicroservice.models.enumeration.CustomerStatus;
 
 @Entity
 @Table(name = "customer_profile")
@@ -22,6 +26,10 @@ public class Customer {
 
   @Column(name = "id_number", length = 13, unique = true)
   private String idNumber;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "status")
+  private CustomerStatus status;
 
   @Column(name = "first_name_en")
   private String firstNameEn;
@@ -69,6 +77,7 @@ public class Customer {
 
   public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
+    this.status = CustomerStatus.UNAUTHORIZED;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
     this.firstNameTh = firstNameTh;

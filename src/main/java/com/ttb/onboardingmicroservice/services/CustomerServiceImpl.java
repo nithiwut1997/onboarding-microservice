@@ -44,7 +44,7 @@ public class CustomerServiceImpl implements CustomerService {
       request.getBirthDate(),
       request.getMobileNo(),
       request.getEmail(),
-      request.getImage()
+      request.getImageUrl()
     );
     customerRepository.save(customer);
   }

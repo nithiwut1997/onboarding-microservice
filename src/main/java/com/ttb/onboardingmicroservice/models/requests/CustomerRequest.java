@@ -11,9 +11,9 @@ public class CustomerRequest {
   private Date birthDate;
   private String mobileNo;
   private String email;
-  private String image;
+  private String imageUrl;
 
-  public CustomerRequest(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String image) {
+  public CustomerRequest(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
@@ -22,7 +22,7 @@ public class CustomerRequest {
     this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
-    this.image = image;
+    this.imageUrl = imageUrl;
   }
 
   public String getIdNumber() {
@@ -89,11 +89,11 @@ public class CustomerRequest {
     this.email = email;
   }
 
-  public String getImage() {
-    return this.image;
+  public String getImageUrl() {
+    return this.imageUrl;
   }
 
-  public void setImage(String image) {
-    this.image = image;
+  public void setImageUrl(String imageUrl) {
+    this.imageUrl = imageUrl;
   }
 }
