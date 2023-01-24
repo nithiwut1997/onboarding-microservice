@@ -35,7 +35,12 @@ public class CustomerServiceImpl implements CustomerService {
       throw new CustomerNotFoundException();
     }
 
-    return result.get();
+    Customer customer = result.get();
+    String imageUrl = customer.getImageUrl();
+    String imageUrlDecrypted = encryptionService.decrypt(imageUrl);
+    customer.setImageUrl(imageUrlDecrypted);
+
+    return customer;
   }
 
   @Override

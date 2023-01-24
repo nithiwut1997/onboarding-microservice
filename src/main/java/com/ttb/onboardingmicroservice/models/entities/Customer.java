@@ -71,7 +71,7 @@ public class Customer {
 
   public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
-    this.status = CustomerStatus.UNAUTHORIZED;
+    this.status = CustomerStatus.ACTIVE;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
     this.firstNameTh = firstNameTh;
