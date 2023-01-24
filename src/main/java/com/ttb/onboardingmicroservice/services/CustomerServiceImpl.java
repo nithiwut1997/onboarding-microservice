@@ -12,11 +12,15 @@ import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundExceptio
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
+import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
 
 @Service
 public class CustomerServiceImpl implements CustomerService {
   @Autowired
   private CustomerRepository customerRepository;
+
+  @Autowired
+  private EncryptionService encryptionService;
 
   @Override
   public List<Customer> findAll() {
@@ -43,6 +47,9 @@ public class CustomerServiceImpl implements CustomerService {
       throw new CustomerAlreadyExistException();
     }
 
+    String imageUrl = request.getImageUrl();
+    String imageUrlEncrypted = encryptionService.encrypt(imageUrl);
+
     Customer customer = new Customer(
       idNumber,
       request.getFirstNameEn(),
@@ -51,7 +58,8 @@ public class CustomerServiceImpl implements CustomerService {
       request.getLastNameTh(),
       request.getBirthDate(),
       request.getMobileNo(),
-      request.getEmail()
+      request.getEmail(),
+      imageUrlEncrypted
     );
     customerRepository.save(customer);
   }

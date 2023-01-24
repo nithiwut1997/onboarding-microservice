@@ -69,7 +69,7 @@ public class Customer {
   public Customer() {
   }  
 
-  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email) {
+  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
     this.status = CustomerStatus.UNAUTHORIZED;
     this.firstNameEn = firstNameEn;
@@ -79,6 +79,7 @@ public class Customer {
     this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
+    this.imageUrl = imageUrl;
   }
 
   public String getIdNumber() {
