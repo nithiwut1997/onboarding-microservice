@@ -22,31 +22,31 @@ public class Customer {
   private String idNumber;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "status")
+  @Column(name = "status", nullable = false)
   private CustomerStatus status;
 
-  @Column(name = "first_name_en")
+  @Column(name = "first_name_en", nullable = false)
   private String firstNameEn;
 
-  @Column(name = "last_name_en")
+  @Column(name = "last_name_en", nullable = false)
   private String lastNameEn;
 
-  @Column(name = "first_name_th")
+  @Column(name = "first_name_th", nullable = false)
   private String firstNameTh;
 
-  @Column(name = "last_name_th")
+  @Column(name = "last_name_th", nullable = false)
   private String lastNameTh;
 
-  @Column(name = "birth_date")
+  @Column(name = "birth_date", nullable = false)
   private Date birthDate;
 
-  @Column(name = "mobile_no")
+  @Column(name = "mobile_no", nullable = false)
   private String mobileNo;
 
-  @Column(name = "email")
+  @Column(name = "email", nullable = false)
   private String email;
 
-  @Column(name = "image_url")
+  @Column(name = "image_url", nullable = false)
   private String imageUrl;
 
   @Column(name = "register_date", nullable = false, updatable = false)
