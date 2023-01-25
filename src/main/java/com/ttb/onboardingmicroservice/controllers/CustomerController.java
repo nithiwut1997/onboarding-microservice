@@ -9,15 +9,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ttb.onboardingmicroservice.kafka.producer.CustomerRegisterProducer;
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.models.responses.SuccessResponse;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
+import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @RestController
 public class CustomerController {
   @Autowired
   private CustomerService customerService;
+
+  @Autowired
+  private CustomerRegisterProducer customerRegisterProducer;
+
+  @Autowired
+  private TrackingService trackingService;
 
   @GetMapping("/v1/customers/all")
   public List<Customer> getAllCustomer() {
@@ -31,7 +40,9 @@ public class CustomerController {
 
   @PostMapping("/v1/customers/register")
   public SuccessResponse registerCustomer(@RequestBody CustomerRequest request) {
-    customerService.registerCustomer(request);
+    Tracking tracking = trackingService.initializeAndSave();
+    request.setRequestId(tracking.getRequestId());
+    customerRegisterProducer.produce(request);
     return new SuccessResponse("Customer successfully registered");
   }
 }

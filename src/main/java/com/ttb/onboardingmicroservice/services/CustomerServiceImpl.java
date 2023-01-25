@@ -2,17 +2,20 @@ package com.ttb.onboardingmicroservice.services;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerAlreadyExistException;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundException;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
+import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
 public class CustomerServiceImpl implements CustomerService {
@@ -21,6 +24,9 @@ public class CustomerServiceImpl implements CustomerService {
 
   @Autowired
   private EncryptionService encryptionService;
+
+  @Autowired
+  private TrackingService trackingService;
 
   @Override
   public List<Customer> findAll() {
@@ -46,10 +52,18 @@ public class CustomerServiceImpl implements CustomerService {
   @Override
   public void registerCustomer(CustomerRequest request) {
     String idNumber = request.getIdNumber();
+    UUID requestId = request.getRequestId();
     Optional<Customer> result = customerRepository.findById(idNumber);
+    Tracking tracking = trackingService.findById(requestId);
 
     if (result.isPresent()) {
-      throw new CustomerAlreadyExistException();
+      CustomerAlreadyExistException exception = new CustomerAlreadyExistException();
+      
+      tracking.setStatus(409);
+      tracking.setReason(exception.getMessage());
+      trackingService.updateTracking(tracking);
+
+      throw exception;
     }
 
     String imageUrl = request.getImageUrl();
@@ -67,5 +81,9 @@ public class CustomerServiceImpl implements CustomerService {
       imageUrlEncrypted
     );
     customerRepository.save(customer);
+
+    tracking.setStatus(201);
+    tracking.setReason("The customer has been created");
+    trackingService.updateTracking(tracking);
   }
 }
