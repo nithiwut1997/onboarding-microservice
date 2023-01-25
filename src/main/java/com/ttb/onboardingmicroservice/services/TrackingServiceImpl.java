@@ -18,7 +18,7 @@ public class TrackingServiceImpl implements TrackingService {
 
   @Override
   public Tracking initializeAndSave() {
-    Tracking tracking = new Tracking(202, "Pending");
+    Tracking tracking = new Tracking("Pending", "Sending to message queue");
     trackingRepository.save(tracking);
     return tracking;
   }

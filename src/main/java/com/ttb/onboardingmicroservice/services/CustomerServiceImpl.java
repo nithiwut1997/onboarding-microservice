@@ -59,7 +59,7 @@ public class CustomerServiceImpl implements CustomerService {
     if (result.isPresent()) {
       CustomerAlreadyExistException exception = new CustomerAlreadyExistException();
       
-      tracking.setStatus(409);
+      tracking.setStatus("Fail");
       tracking.setReason(exception.getMessage());
       trackingService.updateTracking(tracking);
 
@@ -82,7 +82,7 @@ public class CustomerServiceImpl implements CustomerService {
     );
     customerRepository.save(customer);
 
-    tracking.setStatus(201);
+    tracking.setStatus("Success");
     tracking.setReason("The customer has been created");
     trackingService.updateTracking(tracking);
   }

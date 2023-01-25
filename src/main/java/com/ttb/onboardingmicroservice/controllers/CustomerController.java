@@ -1,6 +1,7 @@
 package com.ttb.onboardingmicroservice.controllers;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,11 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ttb.onboardingmicroservice.kafka.producer.CustomerRegisterProducer;
 import com.ttb.onboardingmicroservice.models.entities.Customer;
-import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.models.responses.SuccessResponse;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
-import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @RestController
 public class CustomerController {
@@ -24,9 +23,6 @@ public class CustomerController {
 
   @Autowired
   private CustomerRegisterProducer customerRegisterProducer;
-
-  @Autowired
-  private TrackingService trackingService;
 
   @GetMapping("/v1/customers/all")
   public List<Customer> getAllCustomer() {
@@ -40,9 +36,7 @@ public class CustomerController {
 
   @PostMapping("/v1/customers/register")
   public SuccessResponse registerCustomer(@RequestBody CustomerRequest request) {
-    Tracking tracking = trackingService.initializeAndSave();
-    request.setRequestId(tracking.getRequestId());
-    customerRegisterProducer.produce(request);
-    return new SuccessResponse("Customer successfully registered");
+    UUID requestId = customerRegisterProducer.produce(request);
+    return new SuccessResponse(requestId, "Customer successfully published");
   }
 }

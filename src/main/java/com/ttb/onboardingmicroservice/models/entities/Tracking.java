@@ -22,7 +22,7 @@ public class Tracking {
   private UUID requestId;
 
   @Column(name = "status")
-  private int status;
+  private String status;
 
   @Column(name = "reason")
   private String reason;
@@ -30,7 +30,7 @@ public class Tracking {
   public Tracking() {
   }
 
-  public Tracking(int status, String reason) {
+  public Tracking(String status, String reason) {
     this.status = status;
     this.reason = reason;
   }
@@ -43,11 +43,11 @@ public class Tracking {
     this.requestId = requestId;
   }
 
-  public int getStatus() {
+  public String getStatus() {
     return this.status;
   }
 
-  public void setStatus(int status) {
+  public void setStatus(String status) {
     this.status = status;
   }
 
