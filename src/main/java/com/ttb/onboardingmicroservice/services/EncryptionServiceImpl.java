@@ -34,7 +34,7 @@ public class EncryptionServiceImpl implements EncryptionService {
       secretKey = new SecretKeySpec(temp.getEncoded(), "AES");
       cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
     } catch (Exception e) {
-        System.out.println("Error while encrypting: " + e.toString());
+        System.out.println("Error to initialize encryption service: " + e.toString());
     }
   }
 
@@ -60,5 +60,4 @@ public class EncryptionServiceImpl implements EncryptionService {
     }
     return null;
   }
-  
 }

@@ -18,7 +18,7 @@ import com.ttb.onboardingmicroservice.models.enumerations.CustomerStatus;
 @Table(name = "customer_profile")
 public class Customer {
   @Id
-  @Column(name = "id_number", length = 13, unique = true)
+  @Column(name = "id_number", length = 13)
   private String idNumber;
 
   @Enumerated(EnumType.STRING)
