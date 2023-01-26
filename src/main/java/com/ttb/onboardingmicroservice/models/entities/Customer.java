@@ -25,28 +25,28 @@ public class Customer {
   @Column(name = "status", nullable = false)
   private CustomerStatus status;
 
-  @Column(name = "first_name_en", nullable = false)
+  @Column(name = "first_name_en")
   private String firstNameEn;
 
-  @Column(name = "last_name_en", nullable = false)
+  @Column(name = "last_name_en")
   private String lastNameEn;
 
-  @Column(name = "first_name_th", nullable = false)
+  @Column(name = "first_name_th")
   private String firstNameTh;
 
-  @Column(name = "last_name_th", nullable = false)
+  @Column(name = "last_name_th")
   private String lastNameTh;
 
-  @Column(name = "birth_date", nullable = false)
+  @Column(name = "birth_date")
   private Date birthDate;
 
-  @Column(name = "mobile_no", nullable = false)
+  @Column(name = "mobile_no")
   private String mobileNo;
 
-  @Column(name = "email", nullable = false)
+  @Column(name = "email")
   private String email;
 
-  @Column(name = "image_url", nullable = false)
+  @Column(name = "image_url")
   private String imageUrl;
 
   @Column(name = "register_date", nullable = false, updatable = false)
@@ -67,7 +67,12 @@ public class Customer {
   }
 
   public Customer() {
-  }  
+  }
+
+  public Customer(String idNumber) {
+    this.idNumber = idNumber;
+    this.status = CustomerStatus.ACTIVE;
+  }
 
   public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
