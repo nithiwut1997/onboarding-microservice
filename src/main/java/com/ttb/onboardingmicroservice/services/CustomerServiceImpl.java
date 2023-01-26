@@ -38,12 +38,7 @@ public class CustomerServiceImpl implements CustomerService {
     Optional<Customer> result = customerRepository.findById(idNumber);
 
     if (!result.isPresent()) {
-      CustomerNotFoundException exception = new CustomerNotFoundException();
-
-      Tracking tracking = new Tracking("Fail", exception.getMessage());
-      trackingService.updateTracking(tracking);
-
-      throw exception;
+      throw new CustomerNotFoundException();
     }
 
     Customer customer = result.get();
