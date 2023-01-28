@@ -12,9 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ttb.onboardingmicroservice.kafka.producer.CustomerRegisterProducer;
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.exceptions.CustomerUnprocessableException;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.models.responses.SuccessResponse;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
+import com.ttb.onboardingmicroservice.services.interfaces.ValidationService;
 
 @RestController
 public class CustomerController {
@@ -23,6 +25,9 @@ public class CustomerController {
 
   @Autowired
   private CustomerRegisterProducer customerRegisterProducer;
+
+  @Autowired
+  private ValidationService validationService;
 
   @GetMapping("/v1/customers/all")
   public List<Customer> getAllCustomer() {
@@ -36,6 +41,16 @@ public class CustomerController {
 
   @PostMapping("/v1/customers/register")
   public SuccessResponse registerCustomer(@RequestBody CustomerRequest request) {
+    if (!validationService.validateIdNumber(request.getIdNumber())
+        || !validationService.validateEngAlphabet(request.getFirstNameEn())
+        || !validationService.validateEngAlphabet(request.getLastNameEn())
+        || !validationService.validateThaiAlphabet(request.getFirstNameTh())
+        || !validationService.validateThaiAlphabet(request.getLastNameTh())
+        || !validationService.validateMobileNo(request.getMobileNo())
+        || !validationService.validateEmail(request.getEmail())) {
+      throw new CustomerUnprocessableException();
+    }
+
     UUID requestId = customerRegisterProducer.produce(request);
     return new SuccessResponse(requestId, "Customer successfully published");
   }

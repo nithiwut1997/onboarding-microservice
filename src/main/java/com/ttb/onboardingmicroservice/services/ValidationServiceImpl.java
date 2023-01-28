@@ -1,7 +1,10 @@
 package com.ttb.onboardingmicroservice.services;
 
+import org.springframework.stereotype.Service;
+
 import com.ttb.onboardingmicroservice.services.interfaces.ValidationService;
 
+@Service
 public class ValidationServiceImpl implements ValidationService {
   private String alphabetEngRegex;
   private String alphabetThaiRegex;
