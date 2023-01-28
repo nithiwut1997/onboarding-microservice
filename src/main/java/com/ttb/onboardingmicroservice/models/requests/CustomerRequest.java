@@ -14,11 +14,12 @@ public class CustomerRequest {
   private String mobileNo;
   private String email;
   private String imageUrl;
-  
+
   public CustomerRequest() {
   }
 
-  public CustomerRequest(UUID requestId, String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
+  public CustomerRequest(UUID requestId, String idNumber, String firstNameEn, String lastNameEn, String firstNameTh,
+      String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
     this.requestId = requestId;
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
