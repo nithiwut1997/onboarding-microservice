@@ -36,6 +36,11 @@ public class TrackingServiceImpl implements TrackingService {
 
   @Override
   public void updateTracking(Tracking tracking) {
-    trackingRepository.save(tracking);    
-  } 
+    trackingRepository.save(tracking);
+  }
+
+  @Override
+  public void setTrackingRepository(TrackingRepository trackingRepository) {
+    this.trackingRepository = trackingRepository;
+  }
 }
