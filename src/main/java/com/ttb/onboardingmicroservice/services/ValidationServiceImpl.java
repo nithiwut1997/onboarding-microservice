@@ -12,8 +12,8 @@ public class ValidationServiceImpl implements ValidationService {
   private String emailRegex;
 
   public ValidationServiceImpl() {
-    alphabetEngRegex = "^[a-zA-Z]*$";
-    alphabetThaiRegex = "^[\u0E00-\u0E7f]*$";
+    alphabetEngRegex = "^[a-zA-Z]+$";
+    alphabetThaiRegex = "^[\u0E00-\u0E7f]+$";
     mobileNoRegex = "^(0)[0-9]{9}$";
     emailRegex = "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,4}$";
   }
