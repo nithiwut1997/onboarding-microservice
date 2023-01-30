@@ -19,6 +19,12 @@ import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
 public class CustomerServiceImpl implements CustomerService {
+  private String userImageDirectory;
+
+  public CustomerServiceImpl() {
+    userImageDirectory = "src/main/resources/user-data/images";
+  }
+
   @Autowired
   private CustomerRepository customerRepository;
 
@@ -58,7 +64,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     if (result.isPresent()) {
       CustomerAlreadyExistException exception = new CustomerAlreadyExistException();
-      
+
       tracking.setStatus("Fail");
       tracking.setReason(exception.getMessage());
       trackingService.updateTracking(tracking);
@@ -66,20 +72,20 @@ public class CustomerServiceImpl implements CustomerService {
       throw exception;
     }
 
-    String imageUrl = request.getImageUrl();
-    String imageUrlEncrypted = encryptionService.encrypt(imageUrl);
+    String imageEncoded = request.getImageEncoded();
+    String imageUrl = userImageDirectory + "/" + requestId.toString() + ".encrypted";
+    encryptionService.encrypt(imageEncoded, imageUrl);
 
     Customer customer = new Customer(
-      idNumber,
-      request.getFirstNameEn(),
-      request.getLastNameEn(),
-      request.getFirstNameTh(),
-      request.getLastNameTh(),
-      request.getBirthDate(),
-      request.getMobileNo(),
-      request.getEmail(),
-      imageUrlEncrypted
-    );
+        idNumber,
+        request.getFirstNameEn(),
+        request.getLastNameEn(),
+        request.getFirstNameTh(),
+        request.getLastNameTh(),
+        request.getBirthDate(),
+        request.getMobileNo(),
+        request.getEmail(),
+        imageUrl);
     customerRepository.save(customer);
 
     tracking.setStatus("Success");

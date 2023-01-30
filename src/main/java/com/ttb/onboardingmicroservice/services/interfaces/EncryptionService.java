@@ -1,7 +1,7 @@
 package com.ttb.onboardingmicroservice.services.interfaces;
 
 public interface EncryptionService {
-  String encrypt(String strToEncrypt);
+  void encrypt(String strToEncrypt, String imageUrl);
 
-  String decrypt(String strToDecrypt);
+  String decrypt(String imageUrl);
 }

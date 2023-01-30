@@ -13,13 +13,13 @@ public class CustomerRequest {
   private Date birthDate;
   private String mobileNo;
   private String email;
-  private String imageUrl;
+  private String imageEncoded;
 
   public CustomerRequest() {
   }
 
   public CustomerRequest(UUID requestId, String idNumber, String firstNameEn, String lastNameEn, String firstNameTh,
-      String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
+      String lastNameTh, Date birthDate, String mobileNo, String email, String imageEncoded) {
     this.requestId = requestId;
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
@@ -29,7 +29,7 @@ public class CustomerRequest {
     this.birthDate = birthDate;
     this.mobileNo = mobileNo;
     this.email = email;
-    this.imageUrl = imageUrl;
+    this.imageEncoded = imageEncoded;
   }
 
   public UUID getRequestId() {
@@ -104,11 +104,11 @@ public class CustomerRequest {
     this.email = email;
   }
 
-  public String getImageUrl() {
-    return this.imageUrl;
+  public String getImageEncoded() {
+    return this.imageEncoded;
   }
 
-  public void setImageUrl(String imageUrl) {
-    this.imageUrl = imageUrl;
+  public void setImageEncoded(String imageEncoded) {
+    this.imageEncoded = imageEncoded;
   }
 }

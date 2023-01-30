@@ -1,8 +1,10 @@
 package com.ttb.onboardingmicroservice.services;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.spec.KeySpec;
-import java.util.Base64;
 
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
@@ -34,27 +36,43 @@ public class EncryptionServiceImpl implements EncryptionService {
       secretKey = new SecretKeySpec(temp.getEncoded(), "AES");
       cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
     } catch (Exception e) {
-        System.out.println("Error to initialize encryption service: " + e.toString());
+      System.out.println("Error to initialize encryption service: " + e.toString());
     }
   }
 
   @Override
-  public String encrypt(String strToEncrypt) {
+  public void encrypt(String strToEncrypt, String imageUrl) {
     try {
       cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivspec);
-      return Base64.getEncoder()
-        .encodeToString(cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8)));
+
+      byte[] outputBytes = cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8));
+
+      FileOutputStream outputStream = new FileOutputStream(imageUrl);
+      outputStream.write(outputBytes);
+
+      outputStream.close();
+
     } catch (Exception e) {
       System.out.println("Error while encrypting: " + e.toString());
     }
-    return null;
   }
 
   @Override
-  public String decrypt(String strToDecrypt) {
+  public String decrypt(String imageUrl) {
     try {
       cipher.init(Cipher.DECRYPT_MODE, secretKey, ivspec);
-      return new String(cipher.doFinal(Base64.getDecoder().decode(strToDecrypt)));
+
+      File encryptedFile = new File(imageUrl);
+      FileInputStream inputStream = new FileInputStream(encryptedFile);
+      byte[] inputBytes = new byte[(int) encryptedFile.length()];
+      inputStream.read(inputBytes);
+
+      byte[] outputBytes = cipher.doFinal(inputBytes);
+
+      inputStream.close();
+
+      return new String(outputBytes);
+
     } catch (Exception e) {
       System.out.println("Error while decrypting: " + e.toString());
     }
