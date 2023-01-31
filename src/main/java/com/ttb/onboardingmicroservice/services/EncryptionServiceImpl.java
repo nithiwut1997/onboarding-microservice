@@ -1,8 +1,5 @@
 package com.ttb.onboardingmicroservice.services;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.spec.KeySpec;
 
@@ -13,9 +10,11 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
+import com.ttb.onboardingmicroservice.services.interfaces.FileManagementService;
 
 @Service
 public class EncryptionServiceImpl implements EncryptionService {
@@ -24,6 +23,9 @@ public class EncryptionServiceImpl implements EncryptionService {
   private IvParameterSpec ivspec;
   private Cipher cipher;
   private SecretKeySpec secretKey;
+
+  @Autowired
+  private FileManagementService fileManagementService;
 
   public EncryptionServiceImpl() {
     try {
@@ -44,14 +46,9 @@ public class EncryptionServiceImpl implements EncryptionService {
   public void encrypt(String strToEncrypt, String imageUrl) {
     try {
       cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivspec);
-
       byte[] outputBytes = cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8));
 
-      FileOutputStream outputStream = new FileOutputStream(imageUrl);
-      outputStream.write(outputBytes);
-
-      outputStream.close();
-
+      fileManagementService.save(imageUrl, outputBytes);
     } catch (Exception e) {
       System.out.println("Error while encrypting: " + e.toString());
     }
@@ -61,18 +58,10 @@ public class EncryptionServiceImpl implements EncryptionService {
   public String decrypt(String imageUrl) {
     try {
       cipher.init(Cipher.DECRYPT_MODE, secretKey, ivspec);
-
-      File encryptedFile = new File(imageUrl);
-      FileInputStream inputStream = new FileInputStream(encryptedFile);
-      byte[] inputBytes = new byte[(int) encryptedFile.length()];
-      inputStream.read(inputBytes);
-
+      byte[] inputBytes = fileManagementService.read(imageUrl);
       byte[] outputBytes = cipher.doFinal(inputBytes);
 
-      inputStream.close();
-
       return new String(outputBytes);
-
     } catch (Exception e) {
       System.out.println("Error while decrypting: " + e.toString());
     }

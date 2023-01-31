@@ -7,13 +7,11 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
 import com.ttb.onboardingmicroservice.models.entities.Tracking;
 
 @DataJpaTest
-@AutoConfigureTestDatabase
 public class TrackingRepositoryTest {
   @Autowired
   TrackingRepository trackingRepository;
