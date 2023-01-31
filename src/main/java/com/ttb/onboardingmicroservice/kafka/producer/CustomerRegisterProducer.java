@@ -6,14 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
+import com.ttb.onboardingmicroservice.constants.Constants;
 import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
 import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
 public class CustomerRegisterProducer {
-  private static final String TOPIC = "customer_register";
-
   @Autowired
   private KafkaTemplate<String, CustomerRequest> kafkaTemplate;
 
@@ -25,7 +24,7 @@ public class CustomerRegisterProducer {
     UUID requestId = tracking.getRequestId();
 
     data.setRequestId(requestId);
-    kafkaTemplate.send(TOPIC, data);
+    kafkaTemplate.send(Constants.KAFKA_TOPIC, data);
 
     return requestId;
   }
