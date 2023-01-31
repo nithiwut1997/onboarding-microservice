@@ -15,6 +15,7 @@ import com.ttb.onboardingmicroservice.kafka.producer.CustomerRegisterProducer;
 import com.ttb.onboardingmicroservice.models.entities.Customer;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerUnprocessableException;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
+import com.ttb.onboardingmicroservice.models.responses.CustomerResponse;
 import com.ttb.onboardingmicroservice.models.responses.SuccessResponse;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 import com.ttb.onboardingmicroservice.services.interfaces.ValidationService;
@@ -37,8 +38,8 @@ public class CustomerController {
   }
 
   @GetMapping("/v1/customers/{idNumber}")
-  public Customer getCustomerById(@PathVariable String idNumber) {
-    return customerService.findById(idNumber);
+  public CustomerResponse getCustomerById(@PathVariable String idNumber) {
+    return customerService.getCustomerById(idNumber);
   }
 
   @PostMapping("/v1/customers/register")

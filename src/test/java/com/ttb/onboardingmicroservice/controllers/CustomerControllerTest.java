@@ -17,6 +17,7 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import com.ttb.onboardingmicroservice.models.entities.Customer;
+import com.ttb.onboardingmicroservice.models.responses.CustomerResponse;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -41,9 +42,10 @@ public class CustomerControllerTest {
   @Test
   public void getCustomerById() {
     Customer customer = new Customer("1234567890666");
-    when(customerService.findById(anyString())).thenReturn(customer);
+    CustomerResponse customerResponse = new CustomerResponse(customer, "");
+    when(customerService.getCustomerById(anyString())).thenReturn(customerResponse);
 
-    Customer result = restTemplate.getForObject("/v1/customers/1234567890666", Customer.class);
+    CustomerResponse result = restTemplate.getForObject("/v1/customers/1234567890666", CustomerResponse.class);
     assertEquals(customer.getIdNumber(), result.getIdNumber());
     assertEquals(customer.getMobileNo(), result.getMobileNo());
   }

@@ -12,6 +12,7 @@ import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerAlreadyExistException;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerNotFoundException;
 import com.ttb.onboardingmicroservice.models.requests.CustomerRequest;
+import com.ttb.onboardingmicroservice.models.responses.CustomerResponse;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
@@ -40,7 +41,7 @@ public class CustomerServiceImpl implements CustomerService {
   }
 
   @Override
-  public Customer findById(String idNumber) {
+  public CustomerResponse getCustomerById(String idNumber) {
     Optional<Customer> result = customerRepository.findById(idNumber);
 
     if (!result.isPresent()) {
@@ -50,9 +51,7 @@ public class CustomerServiceImpl implements CustomerService {
     Customer customer = result.get();
     String imageUrl = customer.getImageUrl();
     String imageUrlDecrypted = encryptionService.decrypt(imageUrl);
-    customer.setImageUrl(imageUrlDecrypted);
-
-    return customer;
+    return new CustomerResponse(customer, imageUrlDecrypted);
   }
 
   @Override
