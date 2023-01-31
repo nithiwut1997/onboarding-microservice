@@ -1,7 +1,5 @@
 package com.ttb.onboardingmicroservice.models.responses;
 
-import java.util.Date;
-
 import com.ttb.onboardingmicroservice.models.entities.Customer;
 import com.ttb.onboardingmicroservice.models.enumerations.CustomerStatus;
 
@@ -12,7 +10,7 @@ public class CustomerResponse {
   private String lastNameEn;
   private String firstNameTh;
   private String lastNameTh;
-  private Date birthDate;
+  private String birthDate;
   private String mobileNo;
   private String email;
   private String imageEncoded;
@@ -81,11 +79,11 @@ public class CustomerResponse {
     this.lastNameTh = lastNameTh;
   }
 
-  public Date getBirthDate() {
+  public String getBirthDate() {
     return this.birthDate;
   }
 
-  public void setBirthDate(Date birthDate) {
+  public void setBirthDate(String birthDate) {
     this.birthDate = birthDate;
   }
 

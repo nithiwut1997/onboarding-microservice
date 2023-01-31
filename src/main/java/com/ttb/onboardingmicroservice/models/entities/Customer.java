@@ -1,6 +1,9 @@
 package com.ttb.onboardingmicroservice.models.entities;
 
+import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -38,7 +41,7 @@ public class Customer {
   private String lastNameTh;
 
   @Column(name = "birth_date")
-  private Date birthDate;
+  private String birthDate;
 
   @Column(name = "mobile_no")
   private String mobileNo;
@@ -50,20 +53,27 @@ public class Customer {
   private String imageUrl;
 
   @Column(name = "register_date", nullable = false, updatable = false)
-  private LocalDateTime registerDate;
+  private String registerDate;
 
   @Column(name = "update_date", nullable = false)
-  private LocalDateTime updateDate;
+  private String updateDate;
 
   @PrePersist
   private void onCreate() {
-    registerDate = LocalDateTime.now();
+    registerDate = getDateTimeNow();
     updateDate = registerDate;
   }
 
   @PreUpdate
   private void onUpdate() {
-    updateDate = LocalDateTime.now();
+    updateDate = getDateTimeNow();
+  }
+
+  private String getDateTimeNow() {
+    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    Instant instant = LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant();
+    Date date = Date.from(instant);
+    return formatter.format(date);
   }
 
   public Customer() {
@@ -74,7 +84,8 @@ public class Customer {
     this.status = CustomerStatus.ACTIVE;
   }
 
-  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh, Date birthDate, String mobileNo, String email, String imageUrl) {
+  public Customer(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh,
+      String birthDate, String mobileNo, String email, String imageUrl) {
     this.idNumber = idNumber;
     this.status = CustomerStatus.ACTIVE;
     this.firstNameEn = firstNameEn;
@@ -135,11 +146,11 @@ public class Customer {
     this.lastNameTh = lastNameTh;
   }
 
-  public Date getBirthDate() {
+  public String getBirthDate() {
     return this.birthDate;
   }
 
-  public void setBirthDate(Date birthDate) {
+  public void setBirthDate(String birthDate) {
     this.birthDate = birthDate;
   }
 
@@ -167,19 +178,19 @@ public class Customer {
     this.imageUrl = imageUrl;
   }
 
-  public LocalDateTime getRegisterDate() {
+  public String getRegisterDate() {
     return this.registerDate;
   }
 
-  public void setRegisterDate(LocalDateTime registerDate) {
+  public void setRegisterDate(String registerDate) {
     this.registerDate = registerDate;
   }
 
-  public LocalDateTime getUpdateDate() {
+  public String getUpdateDate() {
     return this.updateDate;
   }
 
-  public void setUpdateDate(LocalDateTime updateDate) {
+  public void setUpdateDate(String updateDate) {
     this.updateDate = updateDate;
   }
 }

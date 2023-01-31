@@ -1,6 +1,5 @@
 package com.ttb.onboardingmicroservice.models.requests;
 
-import java.util.Date;
 import java.util.UUID;
 
 public class CustomerRequest {
@@ -10,7 +9,7 @@ public class CustomerRequest {
   private String lastNameEn;
   private String firstNameTh;
   private String lastNameTh;
-  private Date birthDate;
+  private String birthDate;
   private String mobileNo;
   private String email;
   private String imageEncoded;
@@ -19,7 +18,7 @@ public class CustomerRequest {
   }
 
   public CustomerRequest(UUID requestId, String idNumber, String firstNameEn, String lastNameEn, String firstNameTh,
-      String lastNameTh, Date birthDate, String mobileNo, String email, String imageEncoded) {
+      String lastNameTh, String birthDate, String mobileNo, String email, String imageEncoded) {
     this.requestId = requestId;
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
@@ -80,11 +79,11 @@ public class CustomerRequest {
     this.lastNameTh = lastNameTh;
   }
 
-  public Date getBirthDate() {
+  public String getBirthDate() {
     return this.birthDate;
   }
 
-  public void setBirthDate(Date birthDate) {
+  public void setBirthDate(String birthDate) {
     this.birthDate = birthDate;
   }
 
