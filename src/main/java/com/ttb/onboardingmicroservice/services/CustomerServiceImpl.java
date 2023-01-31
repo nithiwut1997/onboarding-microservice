@@ -69,7 +69,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     String imageEncoded = request.getImageEncoded();
     String imageUrl = getCustomerImageUrl(requestId);
-    encryptionService.encrypt(imageEncoded, imageUrl);
+    encryptionService.encrypt(imageEncoded, imageUrl, tracking);
 
     Customer customer = new Customer(
         idNumber,

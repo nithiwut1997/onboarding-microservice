@@ -4,21 +4,27 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.services.interfaces.FileManagementService;
+import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
 public class FileManagementServiceImpl implements FileManagementService {
 
+  @Autowired
+  private TrackingService trackingService;
+
   @Override
-  public void save(String name, byte[] outputBytes) {
+  public void save(String name, byte[] outputBytes, Tracking tracking) {
     try {
       FileOutputStream outputStream = new FileOutputStream(name);
       outputStream.write(outputBytes);
       outputStream.close();
-    } catch (Exception e) {
-      e.printStackTrace();
+    } catch (Exception exception) {
+      trackingService.updateTracking(tracking, "fail", exception.getMessage());
     }
   }
 

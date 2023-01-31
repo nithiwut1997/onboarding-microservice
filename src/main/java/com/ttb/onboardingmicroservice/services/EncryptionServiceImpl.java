@@ -13,8 +13,10 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ttb.onboardingmicroservice.models.entities.Tracking;
 import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
 import com.ttb.onboardingmicroservice.services.interfaces.FileManagementService;
+import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
 public class EncryptionServiceImpl implements EncryptionService {
@@ -26,6 +28,9 @@ public class EncryptionServiceImpl implements EncryptionService {
 
   @Autowired
   private FileManagementService fileManagementService;
+
+  @Autowired
+  private TrackingService trackingService;
 
   public EncryptionServiceImpl() {
     try {
@@ -43,14 +48,14 @@ public class EncryptionServiceImpl implements EncryptionService {
   }
 
   @Override
-  public void encrypt(String strToEncrypt, String imageUrl) {
+  public void encrypt(String strToEncrypt, String imageUrl, Tracking tracking) {
     try {
       cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivspec);
       byte[] outputBytes = cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8));
 
-      fileManagementService.save(imageUrl, outputBytes);
-    } catch (Exception e) {
-      System.out.println("Error while encrypting: " + e.toString());
+      fileManagementService.save(imageUrl, outputBytes, tracking);
+    } catch (Exception exception) {
+      trackingService.updateTracking(tracking, "Fail", exception.getMessage());
     }
   }
 
