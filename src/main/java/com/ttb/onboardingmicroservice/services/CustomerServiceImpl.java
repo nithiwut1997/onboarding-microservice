@@ -16,6 +16,7 @@ import com.ttb.onboardingmicroservice.models.responses.CustomerResponse;
 import com.ttb.onboardingmicroservice.repositories.CustomerRepository;
 import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 import com.ttb.onboardingmicroservice.services.interfaces.EncryptionService;
+import com.ttb.onboardingmicroservice.services.interfaces.FileManagementService;
 import com.ttb.onboardingmicroservice.services.interfaces.TrackingService;
 
 @Service
@@ -34,6 +35,9 @@ public class CustomerServiceImpl implements CustomerService {
 
   @Autowired
   private TrackingService trackingService;
+
+  @Autowired
+  private FileManagementService fileManagementService;
 
   @Override
   public List<Customer> findAll() {
@@ -68,9 +72,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     String imageEncoded = request.getImageEncoded();
-    String imageUrl = getCustomerImageUrl(requestId);
-    encryptionService.encrypt(imageEncoded, imageUrl, tracking);
-
+    String imageUrl = saveImage(imageEncoded, tracking);
     Customer customer = new Customer(
         idNumber,
         request.getFirstNameEn(),
@@ -87,5 +89,13 @@ public class CustomerServiceImpl implements CustomerService {
 
   private String getCustomerImageUrl(UUID requestId) {
     return userImageDirectory + "/" + requestId.toString() + ".encrypted";
+  }
+
+  private String saveImage(String imageEncoded, Tracking tracking) {
+    String imageUrl = getCustomerImageUrl(tracking.getRequestId());
+    byte[] outputBytes = encryptionService.encrypt(imageEncoded, imageUrl, tracking);
+    fileManagementService.save(imageUrl, outputBytes, tracking);
+
+    return imageUrl;
   }
 }

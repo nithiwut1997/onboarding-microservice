@@ -48,15 +48,14 @@ public class EncryptionServiceImpl implements EncryptionService {
   }
 
   @Override
-  public void encrypt(String strToEncrypt, String imageUrl, Tracking tracking) {
+  public byte[] encrypt(String strToEncrypt, String imageUrl, Tracking tracking) {
     try {
       cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivspec);
-      byte[] outputBytes = cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8));
-
-      fileManagementService.save(imageUrl, outputBytes, tracking);
+      return cipher.doFinal(strToEncrypt.getBytes(StandardCharsets.UTF_8));
     } catch (Exception exception) {
       trackingService.updateTracking(tracking, "Fail", exception.getMessage());
     }
+    return null;
   }
 
   @Override
