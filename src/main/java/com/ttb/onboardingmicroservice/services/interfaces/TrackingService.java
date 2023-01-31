@@ -10,7 +10,7 @@ public interface TrackingService {
 
   Tracking findById(UUID requestId);
 
-  void updateTracking(Tracking tracking);
+  void updateTracking(Tracking tracking, String status, String reason);
 
   void setTrackingRepository(TrackingRepository trackingRepository);
 }

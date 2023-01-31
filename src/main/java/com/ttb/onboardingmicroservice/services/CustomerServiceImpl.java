@@ -64,16 +64,12 @@ public class CustomerServiceImpl implements CustomerService {
 
     if (result.isPresent()) {
       CustomerAlreadyExistException exception = new CustomerAlreadyExistException();
-
-      tracking.setStatus("Fail");
-      tracking.setReason(exception.getMessage());
-      trackingService.updateTracking(tracking);
-
+      trackingService.updateTracking(tracking, "Fail", exception.getMessage());
       throw exception;
     }
 
     String imageEncoded = request.getImageEncoded();
-    String imageUrl = userImageDirectory + "/" + requestId.toString() + ".encrypted";
+    String imageUrl = getCustomerImageUrl(requestId);
     encryptionService.encrypt(imageEncoded, imageUrl);
 
     Customer customer = new Customer(
@@ -87,9 +83,10 @@ public class CustomerServiceImpl implements CustomerService {
         request.getEmail(),
         imageUrl);
     customerRepository.save(customer);
+    trackingService.updateTracking(tracking, "Success", "The customer has been created");
+  }
 
-    tracking.setStatus("Success");
-    tracking.setReason("The customer has been created");
-    trackingService.updateTracking(tracking);
+  private String getCustomerImageUrl(UUID requestId) {
+    return userImageDirectory + "/" + requestId.toString() + ".encrypted";
   }
 }

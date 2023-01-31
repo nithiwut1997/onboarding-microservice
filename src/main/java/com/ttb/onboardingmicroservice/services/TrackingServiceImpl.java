@@ -35,7 +35,9 @@ public class TrackingServiceImpl implements TrackingService {
   }
 
   @Override
-  public void updateTracking(Tracking tracking) {
+  public void updateTracking(Tracking tracking, String status, String reason) {
+    tracking.setStatus(status);
+    tracking.setReason(reason);
     trackingRepository.save(tracking);
   }
 
