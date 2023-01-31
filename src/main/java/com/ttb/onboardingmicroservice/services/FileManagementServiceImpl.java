@@ -38,8 +38,8 @@ public class FileManagementServiceImpl implements FileManagementService {
       inputStream.close();
 
       return inputBytes;
-    } catch (Exception e) {
-      e.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     return null;
   }

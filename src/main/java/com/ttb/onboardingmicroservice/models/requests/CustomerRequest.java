@@ -17,9 +17,8 @@ public class CustomerRequest {
   public CustomerRequest() {
   }
 
-  public CustomerRequest(UUID requestId, String idNumber, String firstNameEn, String lastNameEn, String firstNameTh,
-      String lastNameTh, String birthDate, String mobileNo, String email, String imageEncoded) {
-    this.requestId = requestId;
+  public CustomerRequest(String idNumber, String firstNameEn, String lastNameEn, String firstNameTh, String lastNameTh,
+      String birthDate, String mobileNo, String email, String imageEncoded) {
     this.idNumber = idNumber;
     this.firstNameEn = firstNameEn;
     this.lastNameEn = lastNameEn;
