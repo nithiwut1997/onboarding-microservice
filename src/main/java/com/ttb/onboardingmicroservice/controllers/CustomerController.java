@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ttb.onboardingmicroservice.constants.Constants;
 import com.ttb.onboardingmicroservice.kafka.producer.CustomerRegisterProducer;
 import com.ttb.onboardingmicroservice.models.entities.Customer;
 import com.ttb.onboardingmicroservice.models.exceptions.CustomerUnprocessableException;
@@ -21,7 +22,7 @@ import com.ttb.onboardingmicroservice.services.interfaces.CustomerService;
 import com.ttb.onboardingmicroservice.services.interfaces.ValidationService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = Constants.FRONTEND_URL)
 public class CustomerController {
   @Autowired
   private CustomerService customerService;
