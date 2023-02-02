@@ -24,7 +24,12 @@ public class CustomerRegisterProducer {
     UUID requestId = tracking.getRequestId();
 
     data.setRequestId(requestId);
-    kafkaTemplate.send(Constants.KAFKA_TOPIC, data);
+
+    try {
+      kafkaTemplate.send(Constants.KAFKA_TOPIC, data);
+    } catch (Exception exception) {
+      trackingService.updateTracking(tracking, "Fail", exception.getMessage());
+    }
 
     return requestId;
   }
